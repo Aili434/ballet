@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Don Quixote - Les Trois Prima Donnas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ホワイトゴールド〜プリズム〜ワインレッドが流れるオーラ背景キャンバス -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- 舞台のスポットライト効果 -->
+  <div class="stage-overlay"></div>
+
+  <!-- タイトル演出 -->
+  <header class="title-header">
+    <h1>Don Quixote</h1>
+    <p>L'Opéra de Paris - Les Trois Prima Donnas</p>
+  </header>
+
+  <!-- 3人のバレリーナ（左:グリーン、中:ピンク、右:パープル） -->
+  <div class="stage-container">
+    
+    <!-- 左：グリーン -->
+    <div class="prima-wrapper">
+      <svg class="prima-svg" viewBox="0 0 140 240">
+        <defs>
+          <linearGradient id="corsetGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f0fff0"/>
+            <stop offset="40%" stop-color="#98fb98"/>
+            <stop offset="100%" stop-color="#2e8b57"/>
+          </linearGradient>
+          <radialGradient id="tutuGreen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#e0ffe0"/>
+            <stop offset="100%" stop-color="#3cb371"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="tutu-skirt" cx="70" cy="115" rx="55" ry="18" fill="url(#tutuGreen)" opacity="0.95"/>
+        <path d="M 20 115 Q 70 135 120 115 Q 70 125 20 115" fill="#2e8b57" opacity="0.5"/>
+        <ellipse cx="70" cy="118" rx="42" ry="12" fill="#ffffff" opacity="0.8"/>
+        <path d="M 63 115 L 58 200" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 77 115 L 82 195" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 55 195 Q 58 198 62 202" stroke="#2e8b57" stroke-width="2.5" fill="none"/>
+        <path d="M 85 190 Q 82 193 78 197" stroke="#2e8b57" stroke-width="2.5" fill="none"/>
+        <path d="M 56 65 Q 70 60 84 65 L 79 115 Q 70 120 61 115 Z" fill="url(#corsetGreen)"/>
+        <circle cx="70" cy="78" r="3" fill="#ffffff"/>
+        <circle cx="64" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="76" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="70" cy="102" r="2.5" fill="#ffffff"/>
+        <path d="M 58 65 Q 70 72 82 65" stroke="#ffd700" stroke-width="2" fill="none"/>
+        <path d="M 60 70 Q 35 50 25 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M 80 70 Q 105 50 115 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="32" r="13" fill="#3a2510"/>
+        <circle cx="70" cy="42" r="15" fill="#3a2510"/>
+        <circle cx="70" cy="45" r="13" fill="#ffe5d9"/>
+        <ellipse cx="65" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <ellipse cx="75" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <path d="M 67 50 Q 70 53 73 50" stroke="#2e8b57" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="48" r="2.5" fill="#98fb98" opacity="0.65"/>
+        <circle cx="78" cy="48" r="2.5" fill="#98fb98" opacity="0.65"/>
+        <path d="M 59 33 L 64 22 L 70 28 L 76 22 L 81 33 Z" fill="#ffd700"/>
+        <circle cx="70" cy="24" r="2" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <!-- 中央：ピンク -->
+    <div class="prima-wrapper">
+      <svg class="prima-svg" viewBox="0 0 140 240">
+        <defs>
+          <linearGradient id="corsetPink" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff0f5"/>
+            <stop offset="40%" stop-color="#ffb6c1"/>
+            <stop offset="100%" stop-color="#c71585"/>
+          </linearGradient>
+          <radialGradient id="tutuPink" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#ffe4e1"/>
+            <stop offset="100%" stop-color="#db7093"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="tutu-skirt" cx="70" cy="115" rx="55" ry="18" fill="url(#tutuPink)" opacity="0.95"/>
+        <path d="M 20 115 Q 70 135 120 115 Q 70 125 20 115" fill="#ff69b4" opacity="0.5"/>
+        <ellipse cx="70" cy="118" rx="42" ry="12" fill="#ffffff" opacity="0.8"/>
+        <path d="M 63 115 L 58 200" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 77 115 L 82 195" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 55 195 Q 58 198 62 202" stroke="#db7093" stroke-width="2.5" fill="none"/>
+        <path d="M 85 190 Q 82 193 78 197" stroke="#db7093" stroke-width="2.5" fill="none"/>
+        <path d="M 56 65 Q 70 60 84 65 L 79 115 Q 70 120 61 115 Z" fill="url(#corsetPink)"/>
+        <circle cx="70" cy="78" r="3" fill="#ffffff"/>
+        <circle cx="64" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="76" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="70" cy="102" r="2.5" fill="#ffffff"/>
+        <path d="M 58 65 Q 70 72 82 65" stroke="#ffd700" stroke-width="2" fill="none"/>
+        <path d="M 60 70 Q 35 50 25 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M 80 70 Q 105 50 115 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="32" r="13" fill="#3a2510"/>
+        <circle cx="70" cy="42" r="15" fill="#3a2510"/>
+        <circle cx="70" cy="45" r="13" fill="#ffe5d9"/>
+        <ellipse cx="65" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <ellipse cx="75" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <path d="M 67 50 Q 70 53 73 50" stroke="#d81b60" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="48" r="2.5" fill="#ffb6c1" opacity="0.65"/>
+        <circle cx="78" cy="48" r="2.5" fill="#ffb6c1" opacity="0.65"/>
+        <path d="M 59 33 L 64 22 L 70 28 L 76 22 L 81 33 Z" fill="#ffd700"/>
+        <circle cx="70" cy="24" r="2" fill="#ffffff"/>
+      </svg>
+    </div>
+
+    <!-- 右：パープル -->
+    <div class="prima-wrapper">
+      <svg class="prima-svg" viewBox="0 0 140 240">
+        <defs>
+          <linearGradient id="corsetPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f5e6ff"/>
+            <stop offset="40%" stop-color="#dda0dd"/>
+            <stop offset="100%" stop-color="#8a2be2"/>
+          </linearGradient>
+          <radialGradient id="tutuPurple" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="65%" stop-color="#f3e5f5"/>
+            <stop offset="100%" stop-color="#9370db"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="tutu-skirt" cx="70" cy="115" rx="55" ry="18" fill="url(#tutuPurple)" opacity="0.95"/>
+        <path d="M 20 115 Q 70 135 120 115 Q 70 125 20 115" fill="#8a2be2" opacity="0.5"/>
+        <ellipse cx="70" cy="118" rx="42" ry="12" fill="#ffffff" opacity="0.8"/>
+        <path d="M 63 115 L 58 200" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 77 115 L 82 195" stroke="#ffe5d9" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M 55 195 Q 58 198 62 202" stroke="#8a2be2" stroke-width="2.5" fill="none"/>
+        <path d="M 85 190 Q 82 193 78 197" stroke="#8a2be2" stroke-width="2.5" fill="none"/>
+        <path d="M 56 65 Q 70 60 84 65 L 79 115 Q 70 120 61 115 Z" fill="url(#corsetPurple)"/>
+        <circle cx="70" cy="78" r="3" fill="#ffffff"/>
+        <circle cx="64" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="76" cy="90" r="2.2" fill="#ffd700"/>
+        <circle cx="70" cy="102" r="2.5" fill="#ffffff"/>
+        <path d="M 58 65 Q 70 72 82 65" stroke="#ffd700" stroke-width="2" fill="none"/>
+        <path d="M 60 70 Q 35 50 25 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M 80 70 Q 105 50 115 38" stroke="#ffe5d9" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="70" cy="32" r="13" fill="#3a2510"/>
+        <circle cx="70" cy="42" r="15" fill="#3a2510"/>
+        <circle cx="70" cy="45" r="13" fill="#ffe5d9"/>
+        <ellipse cx="65" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <ellipse cx="75" cy="44" rx="1.8" ry="2.5" fill="#2c1810"/>
+        <path d="M 67 50 Q 70 53 73 50" stroke="#8a2be2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="48" r="2.5" fill="#dda0dd" opacity="0.65"/>
+        <circle cx="78" cy="48" r="2.5" fill="#dda0dd" opacity="0.65"/>
+        <path d="M 59 33 L 64 22 L 70 28 L 76 22 L 81 33 Z" fill="#ffd700"/>
+        <circle cx="70" cy="24" r="2" fill="#ffffff"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
